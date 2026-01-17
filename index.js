@@ -25,11 +25,11 @@ app.route("/api/user/:id")
 });
 app.post("/api/user", (req, res) => {
     const body = req.body;
-    users.push({body, id: users.length +1});
+    users.push({id: users.length +1,...body});
     fs.writeFile("./MOCK_DATA.json", JSON.stringify(users), (err, data) => {
     
         console.log("Body:",body);
-    return res.json({ message: "Update pending!!...." });
+    return res.json({ message: "Updated",id: users.length});
     });
     
     
