@@ -26,9 +26,11 @@ app.route("/api/user/:id")
 app.post("/api/user", (req, res) => {
     const body = req.body;
     users.push(body);
-    fs.writeFile("./MOCK_DATA.json", JSON.stringify(users));
-    
-    console.log("Body:",body);
+    fs.writeFile("./MOCK_DATA.json", JSON.stringify(users), (err, data) => {
+        console.log("Body:",body);
     return res.json({ message: "Update pending!!...." });
+    });
+    
+    
 });
 app.listen(port, () => console.log("Server is Strated on Port 5000"));
